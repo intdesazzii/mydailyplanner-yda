@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Planner</title>
+<title>My Daily Planner—Your Digital Assist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&family=Dancing+Script&family=Lora&family=Cormorant+Garamond&family=Karla&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -244,12 +246,32 @@ body[data-paper=grid] #p8 .editor{background:linear-gradient(#eee6dc 1px,transpa
 .switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .2s}
 .switch input:checked+i{background:#8b7cf6}.switch input:checked+i::after{left:21px}
 .switch input:focus-visible+i{outline:3px solid #8c7be866}
+.gamegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:360px;margin:auto}
+.gamegrid .gtile{aspect-ratio:1;padding:0;font-size:26px;border-radius:16px;min-width:0}
+#game canvas{width:100%;max-width:480px;background:#fff;border:1px solid #ece9f7;border-radius:18px;touch-action:none;cursor:crosshair}
+input[type=file]{width:100%;min-width:0;max-width:100%}
+#p9 label,#p9 .box>*{min-width:0;max-width:100%}
+#topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;margin:4px 0 28px}
+#brand{margin-right:auto;display:flex;align-items:center;gap:14px}
+#brand svg{width:58px;height:58px;flex:none;filter:drop-shadow(0 8px 14px #7c6cf040)}
+#brand b{display:block;font:italic 700 33px/1.15 "Playfair Display",Georgia,serif;padding-right:5px;background:linear-gradient(95deg,#15172b 15%,#6c59d9 62%,#d9708a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#brand small{display:block;font:700 11px Urbanist,"Segoe UI",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#77719c}
+#topbar button{font-weight:700;padding:8px 18px;white-space:nowrap;background:#ffffffc8}
+@media(max-width:700px){#brand{width:100%;gap:11px}#brand svg{width:50px;height:50px}#brand b{font-size:25px}#brand small{font-size:10px;letter-spacing:.2em}#topbar{row-gap:14px}#topbar button{font-size:13px;padding:7px 15px}}
+@media(max-width:360px){#brand svg{width:42px;height:42px}#brand b{font-size:21px}}
+/* quiet cursive logo lettering */
+#brand svg{width:44px;height:44px;filter:none}
+#brand b{font:700 28px/1.2 "Dancing Script","Segoe Script",cursive;padding:0 4px 0 0;background:none;color:#4a4458}
+#brand small{font:500 12px/1.3 Urbanist,"Segoe UI",sans-serif;letter-spacing:.02em;text-transform:none;color:#77719c}
+@media(max-width:700px){#brand svg{width:40px;height:40px}#brand b{font-size:24px}#brand small{font-size:11px}}
+@media(max-width:360px){#brand b{font-size:21px}}
 </style>
 </head>
 <body>
 <div id="tabbar"><button data-page="0"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Home</span></button><button data-tpl="normal"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Planner</span></button><button data-page="6"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 4-4M13 7h7M4 17l2 2 4-4M13 17h7"/></svg><span>To-do</span></button><button data-page="10"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z"/></svg><span>Goals</span></button><button data-page="8"><svg viewBox="0 0 24 24"><path d="M5 4h13v16H5zM9 4v16"/></svg><span>Diary</span></button></div>
 <main>
-  <div style="text-align:right;margin-bottom:8px"><button data-page="5" id="me">🌸 Profile</button></div>
+  <div id="topbar"><div id="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="128" fill="#ddd3f2"/><circle cx="256" cy="256" r="160" fill="#fff" stroke="#4a4458" stroke-width="28"/><path d="M256 164V256L328 300" fill="none" stroke="#4a4458" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>My Daily Planner</b><small>Your Digital Assist</small></div></div><button id="topshare">Share app</button> <button data-page="5" id="me">Profile</button></div>
+  <div class="box" id="sharebox" hidden style="text-align:center"></div>
   <header>
   <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 760 220" aria-hidden="true">
     <rect width="760" height="220" style="fill:var(--head)"/>
@@ -286,6 +308,9 @@ body[data-paper=grid] #p8 .editor{background:linear-gradient(#eee6dc 1px,transpa
     <p><button id="affirm">💌 Kind words</button> <button id="dare">🎲 Little self-care dare</button> <button id="ground">🌿 5-4-3-2-1 calm down</button></p>
     <p><textarea id="worry" rows="2" placeholder="🫙 Worry jar: type what is bothering you. It is never saved."></textarea><button id="letgo">Let it go</button></p>
     <p id="selfmsg"></p>
+    <h3>🎮 Gentle games</h3>
+    <p><button data-game="bubbles">🫧 Bubble pop</button> <button data-game="pairs">🃏 Memory pairs</button> <button data-game="garden">🌷 Grow a garden</button> <button data-game="doodle">🖌️ Calm doodle</button> <button data-game="odd">🔍 Find the odd one</button></p>
+    <p><label><input type="checkbox" id="gsound" checked> 🔊 Game sounds</label></p><p id="gmsg"></p><div id="game"></div>
     <div id="bubble">🌸</div><p id="zenText">Pick a sound for 5 quiet minutes</p>
   </div>
   <section id="p2">
@@ -775,7 +800,7 @@ function showLogin() {
 }
 function greet() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
 function showProfile() {
-  $('me').innerHTML = (root.profile.pic ? `<img src="${root.profile.pic}" alt="" style="width:26px;height:26px;border-radius:50%;vertical-align:middle;pointer-events:none"> ` : '🌸 ') + 'Profile';
+  $('me').innerHTML = (root.profile.pic ? `<img src="${root.profile.pic}" alt="" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;pointer-events:none"> ` : '') + 'Profile';
   $('hello').textContent = root.profile.nick ? `${greet()}, ${root.profile.nick}!` : `${greet()}!`;
   if (root.profile.pic) { $('pic').src = root.profile.pic; $('pic').hidden = false; }
 }
@@ -785,7 +810,9 @@ function showProfile() {
 });
 $('photo').onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
-  const img = await createImageBitmap(file);
+  let img;
+  try { img = await createImageBitmap(file); }
+  catch { alert('This photo format is not supported. Please choose a JPG or PNG.'); return; }
   const size = Math.min(img.width, img.height);
   const c = document.createElement('canvas'); c.width = c.height = 300;   // shrink so it fits in storage
   c.getContext('2d').drawImage(img, (img.width-size)/2, (img.height-size)/2, size, size, 0, 0, 300, 300);
@@ -1005,15 +1032,10 @@ const setFont = () => document.documentElement.style.setProperty('--diary', `"${
 $('font').value = root.font || 'Caveat'; setFont();
 $('font').onchange = () => { root.font = $('font').value; setFont(); save(); };
 
-const FEEDBACK_EMAIL = 'intdesazz@gmail.com';
+const FEEDBACK_EMAIL = 'mydailyplanneryda@gmail.com';
 $('send').onclick = () => {
   if (!FEEDBACK_EMAIL) { $('fbMsg').textContent = 'Feedback email is not set up yet.'; return; }
   location.href = `mailto:${FEEDBACK_EMAIL}?subject=Planner feedback ${$('stars').value}&body=${encodeURIComponent($('fb').value)}`;
-};
-$('share').onclick = async () => {
-  if (!location.protocol.startsWith('http')) { $('fbMsg').textContent = 'Put the app online first, then share it.'; return; }
-  if (navigator.share) navigator.share({ title: 'Daily Planner', url: location.href }).catch(() => {});
-  else { await navigator.clipboard.writeText(location.href); $('fbMsg').textContent = 'Link copied'; }
 };
 if (window.navigator && navigator.serviceWorker && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 
@@ -1261,6 +1283,132 @@ document.addEventListener('click', e => {
   if (e.target.closest('#tabbar [data-page="0"]')) showIntake();   // refresh after midnight
 });
 showIntake();
+
+
+/* ---------- Share ---------- */
+const APP_LINK = 'https://mydailyplanner-yda.vercel.app';
+function openShare() {
+  const link = APP_LINK || (location.protocol.startsWith('http') && !/^(localhost|127\.)/.test(location.hostname) ? location.href.split('#')[0] : '');
+  const box = $('sharebox'), text = 'Try this daily planner: ' + link;
+  box.hidden = false; scrollTo(0, 0);
+  if (!link) { box.innerHTML = '<h3>Put the app online to share it</h3><p>Right now it only exists on this device. Unzip planner-app.zip, drag the folder into Netlify Drop, then open the link it gives you and tap Share.</p><button id="shareclose">Close</button>'; }
+  else {
+    box.innerHTML = `<h3>Share this app</h3><p><a href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:?subject=Daily Planner&body=${encodeURIComponent(text)}">Email</a></p>
+      <input id="sharelink" readonly value="${esc(link)}" style="width:100%"><p><button class="primary" id="sharecopy">Copy link</button> ${navigator.share ? '<button id="sharemore">More apps</button>' : ''} <button id="shareclose">Close</button></p>`;
+    $('sharecopy').onclick = async () => {
+      try { await navigator.clipboard.writeText(link); $('sharecopy').textContent = 'Copied'; }
+      catch { $('sharelink').select(); $('sharecopy').textContent = 'Press Ctrl+C to copy'; }
+    };
+    if (navigator.share) $('sharemore').onclick = () => navigator.share({ title: 'Daily Planner', url: link }).catch(() => {});
+  }
+  $('shareclose').onclick = () => box.hidden = true;
+}
+$('topshare').onclick = openShare;
+$('share').onclick = openShare;
+
+/* ---------- Notifications while the app is closed (installed Android app only) ---------- */
+function upcomingReminders() {
+  const list = [], now = Date.now(), keep = data;
+  const add = (day, mins, title) => { const at = new Date(day + 'T' + toTime(mins)); if (at > now) list.push({ at, title }); };
+  for (let i = 0; i < 7; i++) {
+    const day = addDays(today(), i), seen = new Set();
+    active().forEach(([, p]) => { data = p; onDay(day).forEach(t => {
+      const id = t.start + t.title;
+      if (!t.done && !seen.has(id)) { seen.add(id); add(day, t.start, t.title); }
+    }); });
+    const w = root.water;
+    if (w && w.on && i < 3) for (let m = toMin(w.from || '08:00'); m < toMin(w.to || '22:00'); m += w.every || 30) add(day, m, '💧 Drink water');
+  }
+  data = keep;
+  return list.sort((a, b) => a.at - b.at).slice(0, 200);
+}
+async function scheduleNative() {
+  const n = window.Capacitor?.Plugins?.LocalNotifications; if (!n) return;
+  if ((await n.requestPermissions()).display !== 'granted') return;
+  const old = await n.getPending();
+  if (old.notifications.length) await n.cancel({ notifications: old.notifications });
+  await n.schedule({ notifications: upcomingReminders().map((r, i) => ({ id: i + 1, title: r.title, body: 'My daily planner', schedule: { at: r.at, allowWhileIdle: true } })) });
+}
+let nativeTimer, lastPlan;
+const refreshNative = () => {
+  const plan = JSON.stringify([root.planners, root.water, root.on, root.meals]);
+  if (plan === lastPlan) return;
+  lastPlan = plan; clearTimeout(nativeTimer); nativeTimer = setTimeout(scheduleNative, 1000);
+};
+if (window.Capacitor) { setInterval(refreshNative, 3000); refreshNative(); }
+
+/* ---------- Gentle games ---------- */
+const SFX = { pop: [620, 200], flip: [430], match: [523, 659, 784], nope: [220], plant: [330, 440], draw: [500], win: [523, 659, 784, 1047] };
+function sfx(name) {
+  if (!$('gsound').checked) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+  SFX[name].forEach((f, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + i * 0.09;
+    o.frequency.value = f; g.gain.setValueAtTime(0.18, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.16);
+    o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.17);
+  });
+}
+const mix = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const tiles = (n, label) => `<div class="gamegrid">${[...Array(n)].map((_, i) => `<button type="button" class="gtile">${label(i)}</button>`).join('')}</div>`;
+const GAMES = {
+  bubbles(box, say) {
+    say('Pop them all, as slowly as you like.'); box.innerHTML = tiles(30, () => '🫧'); let left = 30;
+    box.querySelectorAll('.gtile').forEach(b => b.onclick = () => { b.textContent = '✨'; b.disabled = true; sfx(--left ? 'pop' : 'win'); if (!left) say('All popped. Tap Bubble pop for a fresh sheet.'); });
+  },
+  pairs(box, say) {
+    const cards = mix(['🌸','🍓','🌙','🐱','🦋','🧁'].flatMap(x => [x, x])); let open = [], found = 0, busy = false;
+    say('Find the matching pairs.'); box.innerHTML = tiles(12, () => '♡');
+    box.querySelectorAll('.gtile').forEach((b, i) => b.onclick = () => {
+      if (busy || b.textContent !== '♡') return;
+      b.textContent = cards[i]; open.push(b); sfx('flip');
+      if (open.length < 2) return;
+      if (open[0].textContent === open[1].textContent) { open = []; sfx(++found === 6 ? 'win' : 'match'); if (found === 6) say('Lovely, you found them all.'); }
+      else { busy = true; setTimeout(() => { open.forEach(c => c.textContent = '♡'); open = []; busy = false; }, 900); }
+    });
+  },
+  garden(box, say) {
+    say('Tap the soil to plant, then tap again to help it grow.'); box.innerHTML = tiles(20, () => '🟫');
+    const next = { '🟫': '🌱', '🌱': '🌿' };
+    box.querySelectorAll('.gtile').forEach(b => b.onclick = () => { sfx('plant'); b.textContent = next[b.textContent] || mix(['🌷','🌻','🌸','🌹','🌼'])[0]; });
+  },
+  doodle(box, say) {
+    say('Draw anything. Nobody is marking it.');
+    box.innerHTML = '<canvas width="600" height="400"></canvas><p><input type="color" id="ink" value="#8b7cf6"> <button type="button" id="wipe">Clear</button></p>';
+    const c = box.querySelector('canvas'), pen = c.getContext('2d'); let down = false;
+    const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+    c.onpointerdown = e => { down = true; sfx('draw'); c.setPointerCapture(e.pointerId); pen.beginPath(); pen.moveTo(...at(e)); };
+    c.onpointermove = e => { if (!down) return; pen.strokeStyle = $('ink').value; pen.lineWidth = 8; pen.lineCap = 'round'; pen.lineTo(...at(e)); pen.stroke(); };
+    c.onpointerup = c.onpointercancel = () => down = false;
+    $('wipe').onclick = () => pen.clearRect(0, 0, c.width, c.height);
+  },
+  odd(box, say) {
+    const [same, other] = mix([['🌸','🌺'], ['🐱','🐯'], ['🌕','🌖'], ['🍏','🍐'], ['⭐','🌟']])[0], at = Math.floor(Math.random() * 25);
+    say('One is a little different. Take your time.'); box.innerHTML = tiles(25, i => i === at ? other : same);
+    box.querySelectorAll('.gtile').forEach((b, i) => b.onclick = () => { if (i !== at) { sfx('nope'); return say('Not that one, keep looking gently.'); } sfx('win'); say('You found it!'); setTimeout(() => { if (b.isConnected) GAMES.odd(box, say); }, 1200); });
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-game]');
+  if (b) GAMES[b.dataset.game]($('game'), m => $('gmsg').textContent = m);
+});
+
+/* ---------- Reminders while the website is closed ---------- */
+const PUSH_KEY = window.PUSH_TEST || '';   // paste your VAPID PUBLIC key between the quotes
+let pushedPlan;
+async function syncPush() {
+  if (!PUSH_KEY || !location.protocol.startsWith('http') || !window.Notification || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
+  const plan = JSON.stringify([today(), root.planners, root.water, root.on, root.meals]);
+  if (plan === pushedPlan) return;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const subscription = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: PUSH_KEY });
+    const reply = await fetch('/api/reminders', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription, reminders: upcomingReminders().map(r => ({ at: +r.at, title: r.title })) }) });
+    if (reply.ok) pushedPlan = plan;
+  } catch (e) { console.warn('Closed-app reminders are not available', e); }
+}
+if (PUSH_KEY) setInterval(syncPush, 5000);
+
 const setPaper = () => document.body.dataset.paper = $('paper').value;
 $('paper').value = root.paper || 'ruled'; setPaper();
 $('paper').onchange = () => { root.paper = $('paper').value; setPaper(); save(); };
